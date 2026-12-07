@@ -192,3 +192,5 @@ with tab2:
                         p2.warning(f"**👀 Perspective Flip:** {i_out.perspective_flip}")
                         p2.success(f"**💡 Suggestion:** {i_out.constructive_advice}")
                     except Exception:
+                            st.warning("⚠️ The AI server is currently experiencing heavy traffic. Please click Scan Image again in a few seconds.")
+
