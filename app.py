@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import streamlit as st
 from PIL import Image
 from pydantic import BaseModel, Field
@@ -64,6 +65,32 @@ def show_crisis_helpline():
     st.write("- **Tele-MANAS (24/7 National Mental Health Support):** Call **14416**")
     st.write("- **Trusted Adult:** Talk to a parent, school counselor, or teacher today.")
 
+def call_gemini_with_retry(client, contents, schema, retries=3):
+    status_box = st.empty()
+    for attempt in range(retries):
+        try:
+            res = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=schema,
+                    temperature=0.4,
+                ),
+            )
+            status_box.empty()
+            return res
+        except Exception as e:
+            err_msg = str(e)
+            is_busy = any(code in err_msg for code in ["503", "429", "UNAVAILABLE", "overloaded", "ResourceExhausted"])
+            if is_busy and attempt < retries - 1:
+                for sec in range(5, 0, -1):
+                    status_box.info(f"⏳ AI server is briefly busy — retrying automatically in {sec} seconds... (Attempt {attempt + 2}/{retries})")
+                    time.sleep(1)
+            else:
+                status_box.empty()
+                raise e
+
 def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str) -> MessageAnalysis:
     prompt = (
         "You are PauseBeforePost, an empathetic digital safety coach for middle-school students (Grades 6-8). "
@@ -71,15 +98,7 @@ def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str)
         "Be context-aware (friendly gaming banter like 'gg' is Safe; personal insults or exclusion are Harmful). "
         "Keep explanations friendly, age-appropriate, and make perspective_flip realistic for a 13-year-old."
     )
-    res = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=MessageAnalysis,
-            temperature=0.4,
-        ),
-    )
+    res = call_gemini_with_retry(client, prompt, MessageAnalysis)
     return MessageAnalysis.model_validate_json(res.text)
 
 def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalysis:
@@ -88,15 +107,7 @@ def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalys
         f"Analyze this screenshot, meme, or photo before it is posted on {platform}. "
         "Check text inside the image, visual mockery, or exclusion. Do not repeat private phone numbers or emails."
     )
-    res = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=list((image, prompt)),
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=ImageAnalysis,
-            temperature=0.4,
-        ),
-    )
+    res = call_gemini_with_retry(client, list((image, prompt)), ImageAnalysis)
     return ImageAnalysis.model_validate_json(res.text)
 
 if "streak" not in st.session_state:
@@ -154,8 +165,8 @@ with tab1:
                     r1.success(f"**1. Calm & Direct**\n\n{out.rewrite_calm}")
                     r2.info(f"**2. Constructive**\n\n{out.rewrite_constructive}")
                     r3.warning(f"**3. Polite Boundary**\n\n{out.rewrite_boundary}")
-                except Exception as e:
-                    st.error(f"Error: {e}")
+                except Exception:
+                    st.warning("⚠️ The AI server is currently experiencing heavy traffic. Please click Analyze again in a few seconds.")
 
 with tab2:
     img_file = st.file_uploader("Upload Screenshot or Meme (PNG/JPG)", type=["png", "jpg", "jpeg"])
@@ -180,5 +191,4 @@ with tab2:
                         p2.write(f"**🔎 Detected:** {i_out.detected_text_and_context}")
                         p2.warning(f"**👀 Perspective Flip:** {i_out.perspective_flip}")
                         p2.success(f"**💡 Suggestion:** {i_out.constructive_advice}")
-                    except Exception as e:
-                        st.error(f"Error: {e}")
+                    except Exception:
