@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 import streamlit as st
 from PIL import Image
@@ -29,6 +29,14 @@ CRISIS_KEYWORDS = [
     "hurt myself", "nobody cares if i die", "suicidal", "cut myself",
     "hopeless", "can't go on", "want to disappear"
 ]
+
+def get_api_key() -> str:
+    try:
+        if "GEMINI_API_KEY" in st.secrets:
+            return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+    return os.environ.get("GEMINI_API_KEY", "")
 
 def check_crisis_distress(text: str) -> bool:
     return any(kw in text.lower() for kw in CRISIS_KEYWORDS)
@@ -97,7 +105,6 @@ if "streak" not in st.session_state:
 with st.sidebar:
     st.title("🛡️ PauseBeforePost")
     st.caption("SparkX 2026 • Junior Track J2: KindSpace")
-    api_key = st.text_input("Gemini API Key", type="password", value=os.environ.get("GEMINI_API_KEY", ""))
     st.divider()
     enable_pii = st.toggle("Auto-Redact Personal Info (PII)", value=True)
     st.caption("Masks phone numbers, emails, and @usernames locally before AI sees them.")
@@ -119,8 +126,9 @@ with tab1:
         goal = st.selectbox("Rewrite Goal:", ["Honest but Kind", "De-escalate Argument", "Polite Boundary"])
 
     if st.button("🔍 Pause & Analyze Message", type="primary", use_container_width=True):
+        api_key = get_api_key()
         if not api_key:
-            st.warning("Please enter your Gemini API Key in the left sidebar.")
+            st.error("API key not configured in Streamlit Secrets.")
         elif not draft.strip():
             st.warning("Please type a message first.")
         elif check_crisis_distress(draft):
@@ -157,8 +165,9 @@ with tab2:
         p1, p2 = st.columns(2)
         p1.image(img, caption="Preview", use_container_width=True)
         if p1.button("🖼️ Scan Image", type="primary", use_container_width=True):
+            api_key = get_api_key()
             if not api_key:
-                st.warning("Please enter your Gemini API Key in the sidebar.")
+                st.error("API key not configured in Streamlit Secrets.")
             else:
                 with st.spinner("Scanning image..."):
                     try:
