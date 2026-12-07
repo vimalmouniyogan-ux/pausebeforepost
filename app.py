@@ -13,6 +13,12 @@ st.set_page_config(
     page_icon="logo.png",
     layout="wide"
 )
+col1, col2 = st.columns([1, 8])
+with col1:
+    st.image("logo.png", width=70)
+with col2:
+    st.title("PauseBeforePost")
+
 
 
 class MessageAnalysis(BaseModel):
