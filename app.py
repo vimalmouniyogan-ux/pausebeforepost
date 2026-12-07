@@ -8,6 +8,12 @@ from google import genai
 from google.genai import types
 
 st.set_page_config(page_title="PauseBeforePost", page_icon="🛡️", layout="wide")
+st.set_page_config(
+    page_title="PauseBeforePost",
+    page_icon="logo.png",
+    layout="wide"
+)
+
 
 class MessageAnalysis(BaseModel):
     empathy_score: int = Field(description="Score from 0 (harmful) to 100 (kind)")
