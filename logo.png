@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Pause Before Post</title><desc id="desc">A calm speech bubble with a pause symbol and a small leaf, alongside the words Pause Before Post.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF7F4"/><stop offset="1" stop-color="#DDECF8"/></linearGradient><linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#176B66"/><stop offset="1" stop-color="#245A86"/></linearGradient></defs>
+<rect width="1200" height="420" rx="44" fill="#F8FBFA"/>
+<g transform="translate(68 62)"><rect width="296" height="296" rx="88" fill="url(#bg)"/>
+<path d="M74 103c0-30 24-54 54-54h111c30 0 54 24 54 54v82c0 30-24 54-54 54h-67l-48 42v-45c-29-3-50-27-50-56z" fill="url(#bubble)"/>
+<rect x="137" y="111" width="24" height="73" rx="12" fill="#fff"/><rect x="183" y="111" width="24" height="73" rx="12" fill="#fff"/>
+<path d="M226 64c-25 2-43 17-47 40 21 0 41-12 47-40z" fill="#E5B85C"/><path d="M192 102c8-13 18-23 32-33" fill="none" stroke="#F8E5B5" stroke-width="5" stroke-linecap="round"/>
+<circle cx="241" cy="215" r="13" fill="#E5B85C"/>
+</g>
+<text x="420" y="184" fill="#173B45" font-family="Inter, Avenir, Arial, sans-serif" font-size="67" font-weight="750" letter-spacing="-2">Pause Before</text>
+<text x="420" y="267" fill="#176B66" font-family="Inter, Avenir, Arial, sans-serif" font-size="67" font-weight="750" letter-spacing="-2">Post</text>
+<path d="M423 306h82" stroke="#E5B85C" stroke-width="8" stroke-linecap="round"/>
+</svg>
