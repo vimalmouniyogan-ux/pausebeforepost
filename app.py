@@ -116,6 +116,7 @@ def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalys
         "Check text inside the image, visual mockery, or exclusion. Do not repeat private phone numbers or emails."
     )
     res = call_gemini_with_retry(client,, ImageAnalysis)
+
     return ImageAnalysis.model_validate_json(res.text)
 
 
