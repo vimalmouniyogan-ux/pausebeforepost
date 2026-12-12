@@ -157,9 +157,10 @@ with tab1:
             with st.spinner("Analyzing tone and recipient perspective..."):
                 try:
                     client = get_gemini_client(api_key)
-out = analyze_text_message(client, clean_txt, plat, goal)
-st.session_state.streak += 1
-streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
+                    out = analyze_text_message(client, clean_txt, plat, goal)
+                    st.session_state.streak += 1
+                    streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
+
 
                     st.divider()
                     m1, m2 = st.columns(2)
