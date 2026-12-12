@@ -65,13 +65,18 @@ def show_crisis_helpline():
     st.write("- **Childline India (24/7 Free for Students):** Call **1098**")
     st.write("- **Tele-MANAS (24/7 National Mental Health Support):** Call **14416**")
     st.write("- **Trusted Adult:** Talk to a parent, school counselor, or teacher today.")
+@st.cache_resource
+def get_gemini_client(api_key: str):
+    return genai.Client(api_key=api_key)
 
-def call_gemini_with_retry(client, contents, schema, retries=3):
+def call_gemini_with_retry(client, contents, schema, retries=2):
     status_box = st.empty()
+    models_to_try = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
     for attempt in range(retries):
+        current_model = models_to_try[attempt % len(models_to_try)]
         try:
             res = client.models.generate_content(
-                model="gemini-3.5-flash-lite",
+                model=current_model,
                 contents=contents,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -82,15 +87,13 @@ def call_gemini_with_retry(client, contents, schema, retries=3):
             status_box.empty()
             return res
         except Exception as e:
-            err_msg = str(e)
-            is_busy = any(code in err_msg for code in ["503", "429", "UNAVAILABLE", "overloaded", "ResourceExhausted"])
-            if is_busy and attempt < retries - 1:
-                for sec in range(5, 0, -1):
-                    status_box.info(f"⏳ AI server is briefly busy — retrying automatically in {sec} seconds... (Attempt {attempt + 2}/{retries})")
-                    time.sleep(1)
+            if attempt < retries - 1:
+                status_box.info("⚡ Switching to fast backup AI route...")
+                time.sleep(1)
             else:
                 status_box.empty()
                 raise e
+
 
 def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str) -> MessageAnalysis:
     prompt = (
@@ -121,7 +124,9 @@ with st.sidebar:
     enable_pii = st.toggle("Auto-Redact Personal Info (PII)", value=True)
     st.caption("Masks phone numbers, emails, and @usernames locally before AI sees them.")
     st.divider()
-    st.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
+    streak_box = st.empty()
+streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
+
 
 st.title("⏸️ PauseBeforePost")
 st.subheader("Think, Flip Perspectives, and Post with Empathy")
