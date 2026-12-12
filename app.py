@@ -156,9 +156,11 @@ with tab1:
                 st.info(f"🔒 Privacy Shield masked {', '.join(masked)}: {clean_txt}")
             with st.spinner("Analyzing tone and recipient perspective..."):
                 try:
-                    client = genai.Client(api_key=api_key)
-                    out = analyze_text_message(client, clean_txt, plat, goal)
-                    st.session_state.streak += 1
+                    client = get_gemini_client(api_key)
+out = analyze_text_message(client, clean_txt, plat, goal)
+st.session_state.streak += 1
+streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
+
                     st.divider()
                     m1, m2 = st.columns(2)
                     m1.metric("Empathy Score", f"{out.empathy_score} / 100")
