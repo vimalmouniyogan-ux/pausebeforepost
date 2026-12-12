@@ -115,7 +115,7 @@ def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalys
         f"Analyze this screenshot, meme, or photo before it is posted on {platform}. "
         "Check text inside the image, visual mockery, or exclusion. Do not repeat private phone numbers or emails."
     )
-    res = call_gemini_with_retry(client,, ImageAnalysis)
+    res = call_gemini_with_retry(client,list((image, prompt)), ImageAnalysis)
 
     return ImageAnalysis.model_validate_json(res.text)
 
