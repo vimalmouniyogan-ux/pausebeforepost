@@ -65,9 +65,6 @@ def show_crisis_helpline():
     st.write("- **Childline India (24/7 Free for Students):** Call **1098**")
     st.write("- **Tele-MANAS (24/7 National Mental Health Support):** Call **14416**")
     st.write("- **Trusted Adult:** Talk to a parent, school counselor, or teacher today.")
-@st.cache_resource
-def get_gemini_client(api_key: str):
-    return genai.Client(api_key=api_key)
 
 @st.cache_resource
 def get_gemini_client(api_key: str):
@@ -92,16 +89,8 @@ def call_gemini_with_retry(client, contents, schema):
             time.sleep(0.5)
     raise last_error
 
-        try:
-            res = client.models.generate_content(
-                model=current_model,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=schema,
-                    temperature=0.4,
-                ),
-            )
+def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str) -> MessageAnalysis:
+
             status_box.empty()
             return res
         except Exception as e:
