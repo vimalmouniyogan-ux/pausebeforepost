@@ -210,6 +210,7 @@ with tab2:
                         st.write("**🔍 Detected Text & Context:**", img_out.detected_text_and_context)
                         st.warning(f"**👀 Perspective Flip:** {img_out.perspective_flip}")
                         st.success(f"**💡 Constructive Advice:** {img_out.constructive_advice}")
-                        except Exception as e:
-                        st.error(f"AI Error Details: {e}")
+                except Exception as e:
+                    st.error(f"AI Error Details: {e}")
+
 
