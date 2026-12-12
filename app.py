@@ -211,6 +211,6 @@ with tab2:
                         st.warning(f"**👀 Perspective Flip:** {img_out.perspective_flip}")
                         st.success(f"**💡 Constructive Advice:** {img_out.constructive_advice}")
                     except Exception as e:
-                    st.error(f"AI Error Details: {e}")
+                        st.error(f"AI Error Details: {e}")
 
 
