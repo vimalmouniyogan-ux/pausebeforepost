@@ -69,11 +69,29 @@ def show_crisis_helpline():
 def get_gemini_client(api_key: str):
     return genai.Client(api_key=api_key)
 
-def call_gemini_with_retry(client, contents, schema, retries=2):
-    status_box = st.empty()
-    models_to_try = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
-    for attempt in range(retries):
-        current_model = models_to_try[attempt % len(models_to_try)]
+@st.cache_resource
+def get_gemini_client(api_key: str):
+    return genai.Client(api_key=api_key)
+
+def call_gemini_with_retry(client, contents, schema):
+    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    last_error = None
+    for current_model in models_to_try:
+        try:
+            return client.models.generate_content(
+                model=current_model,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=schema,
+                    temperature=0.4,
+                ),
+            )
+        except Exception as e:
+            last_error = e
+            time.sleep(0.5)
+    raise last_error
+
         try:
             res = client.models.generate_content(
                 model=current_model,
@@ -174,8 +192,9 @@ with tab1:
                     r1.success(f"**1. Calm & Direct**\n\n{out.rewrite_calm}")
                     r2.info(f"**2. Constructive**\n\n{out.rewrite_constructive}")
                     r3.warning(f"**3. Polite Boundary**\n\n{out.rewrite_boundary}")
-                except Exception:
-                    st.warning("⚠️ The AI server is currently experiencing heavy traffic. Please click Analyze again in a few seconds.")
+                                except Exception as e:
+                    st.error(f"AI Error Details: {e}")
+
 
 with tab2:
     img_file = st.file_uploader("Upload Screenshot or Meme (PNG/JPG)", type=["png", "jpg", "jpeg"])
