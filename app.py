@@ -79,7 +79,7 @@ def get_gemini_client(api_key: str):
 
 
 def call_gemini_with_retry(client, contents, schema):
-    models_to_try = ["gemini-3.8-flash", "gemini-3.8-flash-lite"]
+    models_to_try = ["gemini-3.8-flash", "gemini-3.8-flash"]
     last_error = None
     for current_model in models_to_try:
         try:
