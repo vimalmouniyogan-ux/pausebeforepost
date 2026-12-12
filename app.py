@@ -19,6 +19,7 @@ class MessageAnalysis(BaseModel):
     rewrite_constructive: str = Field(description="Constructive and empathetic alternative.")
     rewrite_boundary: str = Field(description="Polite boundary-setting alternative.")
 
+
 class ImageAnalysis(BaseModel):
     empathy_score: int = Field(description="Score from 0 (harmful) to 100 (harmless)")
     risk_level: str = Field(description="One of: Safe, Mildly Teasing, Cyberbullying / Visual Mockery, Misinformation")
@@ -26,11 +27,13 @@ class ImageAnalysis(BaseModel):
     perspective_flip: str = Field(description="2-sentence inner thought from the targeted person's perspective.")
     constructive_advice: str = Field(description="Actionable advice or a kind caption/reply to use instead.")
 
+
 CRISIS_KEYWORDS = [
     "kill myself", "want to die", "end my life", "self harm", "self-harm",
     "hurt myself", "nobody cares if i die", "suicidal", "cut myself",
     "hopeless", "can't go on", "want to disappear"
 ]
+
 
 def get_api_key() -> str:
     try:
@@ -40,8 +43,10 @@ def get_api_key() -> str:
         pass
     return os.environ.get("GEMINI_API_KEY", "")
 
+
 def check_crisis_distress(text: str) -> bool:
     return any(kw in text.lower() for kw in CRISIS_KEYWORDS)
+
 
 def redact_pii(text: str):
     redacted = []
@@ -59,6 +64,7 @@ def redact_pii(text: str):
         redacted.append("Username")
     return text, redacted
 
+
 def show_crisis_helpline():
     st.error("🚨 PauseBeforePost Crisis Support Shield Activated")
     st.write("You are not alone. Please reach out to someone who can help right now:")
@@ -66,9 +72,11 @@ def show_crisis_helpline():
     st.write("- **Tele-MANAS (24/7 National Mental Health Support):** Call **14416**")
     st.write("- **Trusted Adult:** Talk to a parent, school counselor, or teacher today.")
 
+
 @st.cache_resource
 def get_gemini_client(api_key: str):
     return genai.Client(api_key=api_key)
+
 
 def call_gemini_with_retry(client, contents, schema):
     models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash"]
@@ -89,18 +97,6 @@ def call_gemini_with_retry(client, contents, schema):
             time.sleep(0.5)
     raise last_error
 
-def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str) -> MessageAnalysis:
-
-            status_box.empty()
-            return res
-        except Exception as e:
-            if attempt < retries - 1:
-                status_box.info("⚡ Switching to fast backup AI route...")
-                time.sleep(1)
-            else:
-                status_box.empty()
-                raise e
-
 
 def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str) -> MessageAnalysis:
     prompt = (
@@ -112,19 +108,25 @@ def analyze_text_message(client, clean_text: str, platform: str, tone_goal: str)
     res = call_gemini_with_retry(client, prompt, MessageAnalysis)
     return MessageAnalysis.model_validate_json(res.text)
 
+
 def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalysis:
     prompt = (
         "You are PauseBeforePost, a multimodal digital safety coach for Grades 6-8 students. "
         f"Analyze this screenshot, meme, or photo before it is posted on {platform}. "
         "Check text inside the image, visual mockery, or exclusion. Do not repeat private phone numbers or emails."
     )
-    res = call_gemini_with_retry(client, list((image, prompt)), ImageAnalysis)
+    res = call_gemini_with_retry(client,, ImageAnalysis)
     return ImageAnalysis.model_validate_json(res.text)
 
+
 if "streak" not in st.session_state:
-    st.session_state.streak = 1
+    st.session_state.streak = 0
 
 with st.sidebar:
+    try:
+        st.image("logo.png", width=70)
+    except Exception:
+        pass
     st.title("🛡️ PauseBeforePost")
     st.caption("SparkX 2026 • Junior Track J2: KindSpace")
     st.divider()
@@ -132,8 +134,7 @@ with st.sidebar:
     st.caption("Masks phone numbers, emails, and @usernames locally before AI sees them.")
     st.divider()
     streak_box = st.empty()
-streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
-
+    streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
 
 st.title("⏸️ PauseBeforePost")
 st.subheader("Think, Flip Perspectives, and Post with Empathy")
@@ -167,8 +168,6 @@ with tab1:
                     out = analyze_text_message(client, clean_txt, plat, goal)
                     st.session_state.streak += 1
                     streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
-
-
                     st.divider()
                     m1, m2 = st.columns(2)
                     m1.metric("Empathy Score", f"{out.empathy_score} / 100")
@@ -181,33 +180,33 @@ with tab1:
                     r1.success(f"**1. Calm & Direct**\n\n{out.rewrite_calm}")
                     r2.info(f"**2. Constructive**\n\n{out.rewrite_constructive}")
                     r3.warning(f"**3. Polite Boundary**\n\n{out.rewrite_boundary}")
-                                except Exception as e:
+                except Exception as e:
                     st.error(f"AI Error Details: {e}")
 
-
 with tab2:
-    img_file = st.file_uploader("Upload Screenshot or Meme (PNG/JPG)", type=["png", "jpg", "jpeg"])
-    img_plat = st.selectbox("Where will this be shared?", ["Class Group Chat", "Instagram Story", "Gaming Server"])
-    if img_file is not None:
-        img = Image.open(img_file)
-        p1, p2 = st.columns(2)
-        p1.image(img, caption="Preview", use_container_width=True)
-        if p1.button("🖼️ Scan Image", type="primary", use_container_width=True):
+    uploaded_img = st.file_uploader("Upload a screenshot, meme, or photo to check before posting:", type=["png", "jpg", "jpeg", "webp"])
+    img_plat = st.selectbox("Target Platform:", ["Instagram Story / Post", "Class WhatsApp Group", "Discord / Gaming", "Snapchat"], key="img_plat")
+
+    if uploaded_img is not None:
+        image = Image.open(uploaded_img)
+        st.image(image, caption="Uploaded Preview", width=300)
+        if st.button("🖼️ Analyze Image Before Posting", type="primary", use_container_width=True):
             api_key = get_api_key()
             if not api_key:
                 st.error("API key not configured in Streamlit Secrets.")
             else:
-                with st.spinner("Scanning image..."):
+                with st.spinner("Scanning image text and visual context..."):
                     try:
-                        client = genai.Client(api_key=api_key)
-                        i_out = analyze_image_post(client, img, img_plat)
+                        client = get_gemini_client(api_key)
+                        img_out = analyze_image_post(client, image, img_plat)
                         st.session_state.streak += 1
-                        p2.metric("Visual Empathy Score", f"{i_out.empathy_score} / 100")
-                        p2.progress(i_out.empathy_score / 100)
-                        p2.write(f"**Status:** {i_out.risk_level}")
-                        p2.write(f"**🔎 Detected:** {i_out.detected_text_and_context}")
-                        p2.warning(f"**👀 Perspective Flip:** {i_out.perspective_flip}")
-                        p2.success(f"**💡 Suggestion:** {i_out.constructive_advice}")
-                    except Exception:
-                            st.warning("⚠️ The AI server is currently experiencing heavy traffic. Please click Scan Image again in a few seconds.")
-
+                        streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
+                        st.divider()
+                        im1, im2 = st.columns(2)
+                        im1.metric("Empathy Score", f"{img_out.empathy_score} / 100")
+                        im1.progress(img_out.empathy_score / 100)
+                        im2.metric("Risk Level", img_out.risk_level)
+                        st.write("**🔍 Detected Text & Context:**", img_out.detected_text_and_context)
+                        st.warning(f"**👀 Perspective Flip:** {img_out.perspective_flip}")
+                        st.success(f"**💡 Constructive Advice:** {img_out.constructive_advice}")
+                    except Exception as e:
