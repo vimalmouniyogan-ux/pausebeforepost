@@ -155,7 +155,8 @@ with st.sidebar:
     st.divider()
     
     # Your Kindness Streak metric (indented 4 spaces)
-    st.metric(label="🌟 Kindness Streak", value=f"{st.session_state.get('streak', 0)} Checks")
+    streak_box = st.empty()
+    streak_box.metric(label="🌟 Kindness Streak", value=f"{st.session_state.get('streak', 0)} Checks")
 
 st.markdown("""
 <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
