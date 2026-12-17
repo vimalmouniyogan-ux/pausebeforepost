@@ -9,6 +9,29 @@ from google.genai import types
 
 st.set_page_config(page_title="PauseBeforePost", page_icon="🛡️", layout="wide")
 
+st.markdown("""
+<style>
+    .stApp {
+        background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #ecfdf5 100%);
+    }
+    h1 {
+        background: linear-gradient(90deg, #0284c7, #0d9488);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800 !important;
+    }
+    .stButton > button {
+        background: linear-gradient(90deg, #0284c7, #10b981) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    }
+    #MainMenu, footer, header {visibility: hidden;}
+</style>
+""", unsafe_allow_html=True)
+
 class MessageAnalysis(BaseModel):
     empathy_score: int = Field(description="Score from 0 (harmful) to 100 (kind)")
     risk_level: str = Field(description="One of: Safe, Mildly Harsh, Cyberbullying / Harmful, Misinformation Risk")
