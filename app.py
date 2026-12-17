@@ -150,36 +150,37 @@ with st.sidebar:
     except Exception:
         pass
     st.title("🛡️ PauseBeforePost")
-    st.caption("SparkX 2026 • Junior Track J2: KindSpace")
-    st.divider()
-    enable_pii = st.toggle("Auto-Redact Personal Info (PII)", value=True)
-    st.caption("Masks phone numbers, emails, and @usernames locally before AI sees them.")
-    st.divider()
-    streak_box = st.empty()
-    streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
-
-st.markdown("""
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 6px;">
-  <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+ st.markdown("""
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+  <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
     <defs>
-      <linearGradient id="pbpGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <linearGradient id="heroGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="#0284c7"/>
-        <stop offset="100%" stop-color="#0ea5e9"/>
+        <stop offset="50%" stop-color="#0ea5e9"/>
+        <stop offset="100%" stop-color="#14b8a6"/>
       </linearGradient>
     </defs>
-    <!-- Rounded Shield / Chat Bubble Base -->
-    <path d="M32 4C16.536 4 4 15.64 4 30C4 37.3 7.24 43.9 12.48 48.62L10 58L20.4 53.8C24.02 55.22 27.94 56 32 56C47.464 56 60 44.36 60 30C60 15.64 47.464 4 32 4Z" fill="url(#pbpGrad)"/>
-    <!-- Crisp White Pause Bars -->
-    <rect x="23" y="20" width="6" height="20" rx="3" fill="#ffffff"/>
-    <rect x="35" y="20" width="6" height="20" rx="3" fill="#ffffff"/>
+    <!-- Glowing Outer Ring -->
+    <circle cx="32" cy="32" r="30" fill="url(#heroGrad)" fill-opacity="0.12"/>
+    <!-- Modern Shield Shape -->
+    <path d="M32 7L12 15.5V30.5C12 43.4 20.53 55.43 32 58.5C43.47 55.43 52 43.4 52 30.5V15.5L32 7Z" fill="url(#heroGrad)"/>
+    <!-- Crisp Pause Bars -->
+    <rect x="25" y="23" width="5" height="17" rx="2.5" fill="#ffffff"/>
+    <rect x="34" y="23" width="5" height="17" rx="2.5" fill="#ffffff"/>
+    <!-- AI Sparkle Star -->
+    <path d="M49 10L50.8 14.2L55 16L50.8 17.8L49 22L47.2 17.8L43 16L47.2 14.2L49 10Z" fill="#38bdf8"/>
   </svg>
-  <span style="font-size: 2.5rem; font-weight: 800; color: #0369a1; letter-spacing: -0.5px;">
-    PauseBeforePost
-  </span>
+  <div>
+    <div style="font-size: 2.6rem; font-weight: 900; letter-spacing: -1px; line-height: 1.1; color: #0f172a;">
+      Pause<span style="color: #0284c7;">Before</span><span style="color: #0d9488;">Post</span>
+    </div>
+    <div style="display: inline-block; margin-top: 6px; padding: 4px 12px; background: #e0f2fe; color: #0369a1; border-radius: 999px; font-size: 0.88rem; font-weight: 700;">
+      ✨ Think, Flip Perspectives, and Post with Empathy
+    </div>
+  </div>
 </div>
 """, unsafe_allow_html=True)
 
-st.subheader("Think, Flip Perspectives, and Post with Empathy")
 st.success("🛡️ Active Safety Shield: Local Privacy Redaction & Student Crisis Support (Childline 1098) are ON.")
 
 tab1, tab2 = st.tabs(["💬 Text & Chat Scanner", "🖼️ Screenshot & Meme Analyzer"])
