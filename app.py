@@ -143,13 +143,20 @@ def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalys
 
 if "streak" not in st.session_state:
     st.session_state.streak = 0
+    with st.sidebar:
+    st.markdown("### 🛡️ PauseBeforePost")
+    st.caption("SparkX 2026 • Junior Track J2: KindSpace")
+    st.divider()
+    
+    # Your PII toggle (indented 4 spaces)
+    enable_pii = st.toggle("Auto-Redact Personal Info (PII)", value=True, key="pii_toggle_sidebar")
+    st.caption("Masks phone numbers, emails, and @usernames locally before AI sees them.")
+    
+    st.divider()
+    
+    # Your Kindness Streak metric (indented 4 spaces)
+    st.metric(label="🌟 Kindness Streak", value=f"{st.session_state.get('streak', 0)} Checks")
 
-with st.sidebar:
-    try:
-        st.image("logo.png", width=70)
-    except Exception:
-        pass
-    st.title("🛡️ PauseBeforePost")
 st.markdown("""
 <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
   <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
