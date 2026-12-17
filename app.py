@@ -143,7 +143,7 @@ def analyze_image_post(client, image: Image.Image, platform: str) -> ImageAnalys
 
 if "streak" not in st.session_state:
     st.session_state.streak = 0
-    with st.sidebar:
+with st.sidebar:
     st.markdown("### 🛡️ PauseBeforePost")
     st.caption("SparkX 2026 • Junior Track J2: KindSpace")
     st.divider()
