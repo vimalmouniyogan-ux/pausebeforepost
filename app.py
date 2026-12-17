@@ -11,72 +11,104 @@ st.set_page_config(page_title="PauseBeforePost", page_icon="🛡️", layout="wi
 
 st.markdown("""
 <style>
-    /* Futuristic Dark Radial Background */
+    /* 1. Futuristic Deep Space Background */
     .stApp {
-        background: radial-gradient(circle at top right, #1a103c 0%, #090c15 55%, #05070c 100%);
-        color: #e2e8f0;
-        font-family: 'Inter', 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at 15% 15%, #161b33 0%, #090d16 50%, #04060b 100%) !important;
+        color: #f1f5f9 !important;
     }
 
-    /* Neon Gradient Title */
+    /* 2. Force ALL Labels, Paragraphs & Sidebar Text to Bright White/Silver */
+    label, p, span, div, .stMarkdown, [data-testid="stWidgetLabel"] p {
+        color: #e2e8f0 !important;
+    }
+    [data-testid="stWidgetLabel"] p {
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        color: #93c5fd !important; /* Soft glowing cyan-blue labels */
+    }
+
+    /* 3. Neon Gradient Title */
     h1 {
-        background: linear-gradient(90deg, #00f2fe 0%, #4facfe 50%, #a855f7 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        background: linear-gradient(90deg, #00f2fe 0%, #4facfe 50%, #c084fc 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
         font-weight: 800 !important;
-        letter-spacing: -0.5px;
     }
-
-    /* Glassmorphism Cards & Containers */
-    [data-testid="stVerticalBlock"] > div:has(div.stTextArea),
-    [data-testid="stExpander"],
-    [data-testid="stAlert"] {
-        background: rgba(255, 255, 255, 0.03) !important;
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(0, 242, 254, 0.2) !important;
-        border-radius: 14px !important;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
-    }
-
-    /* Glowing Text Input & Text Area */
-    .stTextArea textarea, .stTextInput input {
-        background-color: rgba(15, 23, 42, 0.85) !important;
+    h2, h3 {
         color: #f8fafc !important;
-        border: 1px solid rgba(79, 172, 254, 0.4) !important;
-        border-radius: 10px !important;
-        transition: all 0.25s ease;
     }
-    .stTextArea textarea:focus, .stTextInput input:focus {
+
+    /* 4. Fix the White Alert Banner -> Sleek Neon Cyan Glass */
+    [data-testid="stAlert"] {
+        background: rgba(6, 182, 212, 0.12) !important;
+        border: 1px solid rgba(34, 211, 238, 0.45) !important;
+        border-radius: 12px !important;
+        backdrop-filter: blur(10px);
+    }
+    [data-testid="stAlert"] p {
+        color: #cffafe !important;
+        font-weight: 500 !important;
+    }
+
+    /* 5. Glassmorphism Main Card Container */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: rgba(15, 23, 42, 0.65) !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        border-radius: 16px !important;
+        padding: 1rem !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    /* 6. Dark Cyber Textarea & Dropdown Selectboxes */
+    .stTextArea textarea {
+        background-color: #0b1120 !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(56, 189, 248, 0.4) !important;
+        border-radius: 12px !important;
+    }
+    .stTextArea textarea:focus {
         border-color: #00f2fe !important;
         box-shadow: 0 0 15px rgba(0, 242, 254, 0.35) !important;
     }
-
-    /* Futuristic Neon Action Button */
-    .stButton > button {
-        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #8b5cf6 100%) !important;
-        color: #05070c !important;
-        font-weight: 700 !important;
-        border: none !important;
+    [data-baseweb="select"] > div {
+        background-color: #0b1120 !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(56, 189, 248, 0.4) !important;
         border-radius: 10px !important;
-        padding: 0.6rem 1.5rem !important;
-        box-shadow: 0 0 20px rgba(79, 172, 254, 0.4);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* 7. Sleek Sidebar & Metrics */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0b101d 0%, #060911 100%) !important;
+        border-right: 1px solid rgba(56, 189, 248, 0.2) !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #38bdf8 !important;
+        font-weight: 800 !important;
+    }
+
+    /* 8. Glowing Action Button (Dark Text on Bright Gradient so it pops) */
+    .stButton > button {
+        background: linear-gradient(90deg, #00f2fe 0%, #4facfe 50%, #a855f7 100%) !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 0.65rem 1.5rem !important;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.45) !important;
+    }
+    .stButton > button p {
+        color: #04060b !important;
+        font-weight: 800 !important;
+        font-size: 1rem !important;
     }
     .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 0 28px rgba(0, 242, 254, 0.75);
+        box-shadow: 0 0 30px rgba(0, 242, 254, 0.8) !important;
+        transform: translateY(-1px);
     }
 
-    /* Sleek Sidebar */
-    [data-testid="stSidebar"] {
-        background: rgba(9, 12, 21, 0.92) !important;
-        border-right: 1px solid rgba(168, 85, 247, 0.25);
-    }
-
-    /* Hide Default Streamlit Top Menu & Footer for Clean App Look */
     #MainMenu, footer, header {visibility: hidden;}
 </style>
 """, unsafe_allow_html=True)
+
 
 
 class MessageAnalysis(BaseModel):
