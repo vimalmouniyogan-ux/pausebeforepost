@@ -150,7 +150,7 @@ with st.sidebar:
     except Exception:
         pass
     st.title("🛡️ PauseBeforePost")
- st.markdown("""
+st.markdown("""
 <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
   <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
     <defs>
