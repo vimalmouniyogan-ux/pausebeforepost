@@ -12,12 +12,10 @@ st.set_page_config(page_title="PauseBeforePost", page_icon="🛡️", layout="wi
 st.markdown("""
 <style>
     .stApp {
-        background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #ecfdf5 100%);
+        background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #ecfdf5 100%);
     }
     h1 {
-        background: linear-gradient(90deg, #0284c7, #0d9488);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: #0284c7 !important;
         font-weight: 800 !important;
     }
     .stButton > button {
@@ -31,6 +29,7 @@ st.markdown("""
     #MainMenu, footer, header {visibility: hidden;}
 </style>
 """, unsafe_allow_html=True)
+
 
 class MessageAnalysis(BaseModel):
     empathy_score: int = Field(description="Score from 0 (harmful) to 100 (kind)")
