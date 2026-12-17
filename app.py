@@ -158,7 +158,27 @@ with st.sidebar:
     streak_box = st.empty()
     streak_box.metric("🌟 Kindness Streak", f"{st.session_state.streak} Checks")
 
-st.title("⏸️ PauseBeforePost")
+st.markdown("""
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 6px;">
+  <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+    <defs>
+      <linearGradient id="pbpGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0284c7"/>
+        <stop offset="100%" stop-color="#0ea5e9"/>
+      </linearGradient>
+    </defs>
+    <!-- Rounded Shield / Chat Bubble Base -->
+    <path d="M32 4C16.536 4 4 15.64 4 30C4 37.3 7.24 43.9 12.48 48.62L10 58L20.4 53.8C24.02 55.22 27.94 56 32 56C47.464 56 60 44.36 60 30C60 15.64 47.464 4 32 4Z" fill="url(#pbpGrad)"/>
+    <!-- Crisp White Pause Bars -->
+    <rect x="23" y="20" width="6" height="20" rx="3" fill="#ffffff"/>
+    <rect x="35" y="20" width="6" height="20" rx="3" fill="#ffffff"/>
+  </svg>
+  <span style="font-size: 2.5rem; font-weight: 800; color: #0369a1; letter-spacing: -0.5px;">
+    PauseBeforePost
+  </span>
+</div>
+""", unsafe_allow_html=True)
+
 st.subheader("Think, Flip Perspectives, and Post with Empathy")
 st.success("🛡️ Active Safety Shield: Local Privacy Redaction & Student Crisis Support (Childline 1098) are ON.")
 
