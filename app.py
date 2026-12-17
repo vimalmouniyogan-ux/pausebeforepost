@@ -9,6 +9,75 @@ from google.genai import types
 
 st.set_page_config(page_title="PauseBeforePost", page_icon="🛡️", layout="wide")
 
+st.markdown("""
+<style>
+    /* Futuristic Dark Radial Background */
+    .stApp {
+        background: radial-gradient(circle at top right, #1a103c 0%, #090c15 55%, #05070c 100%);
+        color: #e2e8f0;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    /* Neon Gradient Title */
+    h1 {
+        background: linear-gradient(90deg, #00f2fe 0%, #4facfe 50%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800 !important;
+        letter-spacing: -0.5px;
+    }
+
+    /* Glassmorphism Cards & Containers */
+    [data-testid="stVerticalBlock"] > div:has(div.stTextArea),
+    [data-testid="stExpander"],
+    [data-testid="stAlert"] {
+        background: rgba(255, 255, 255, 0.03) !important;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 242, 254, 0.2) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    /* Glowing Text Input & Text Area */
+    .stTextArea textarea, .stTextInput input {
+        background-color: rgba(15, 23, 42, 0.85) !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(79, 172, 254, 0.4) !important;
+        border-radius: 10px !important;
+        transition: all 0.25s ease;
+    }
+    .stTextArea textarea:focus, .stTextInput input:focus {
+        border-color: #00f2fe !important;
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.35) !important;
+    }
+
+    /* Futuristic Neon Action Button */
+    .stButton > button {
+        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #8b5cf6 100%) !important;
+        color: #05070c !important;
+        font-weight: 700 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 0.6rem 1.5rem !important;
+        box-shadow: 0 0 20px rgba(79, 172, 254, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 28px rgba(0, 242, 254, 0.75);
+    }
+
+    /* Sleek Sidebar */
+    [data-testid="stSidebar"] {
+        background: rgba(9, 12, 21, 0.92) !important;
+        border-right: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    /* Hide Default Streamlit Top Menu & Footer for Clean App Look */
+    #MainMenu, footer, header {visibility: hidden;}
+</style>
+""", unsafe_allow_html=True)
+
 
 class MessageAnalysis(BaseModel):
     empathy_score: int = Field(description="Score from 0 (harmful) to 100 (kind)")
