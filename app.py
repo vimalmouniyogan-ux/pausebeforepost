@@ -226,7 +226,7 @@ with tab1:
                     m2.metric("Risk Level", out.risk_level)
                     st.write("**🧠 AI Context Analysis:**", out.harm_explanation)
                     st.warning(f"**👀 Perspective Flip (How the Receiver Feels):** {out.perspective_flip}")
-                    st.subheader("✨ KindSpace Smart Rewrites")
+                    st.subheader("✨ Smart Rewrites")
                     r1, r2, r3 = st.columns(3)
                     r1.success(f"**1. Calm & Direct**\n\n{out.rewrite_calm}")
                     r2.info(f"**2. Constructive**\n\n{out.rewrite_constructive}")
